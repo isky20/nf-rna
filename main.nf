@@ -28,9 +28,9 @@ workflow {
 }
 
 
-include { TRIM_ADAPTOR } from '/home/projectadmin/isky20/01.projects/14.ultravitromics_18_6/star/00.code/01.trim.nf'
-include { ALIGN_STAR }   from '/home/projectadmin/isky20/01.projects/14.ultravitromics_18_6/star/00.code/04.align_star.nf'
-include { FEATURECOUNT } from '/home/projectadmin/isky20/01.projects/14.ultravitromics_18_6/star/00.code/05.featurecount.nf'
+include { TRIM_ADAPTOR } from './00.code/01.trim.nf'
+include { ALIGN_STAR }   from './00.code/04.align_star.nf'
+include { FEATURECOUNT } from './00.code/05.featurecount.nf'
 
 
 

@@ -1,0 +1,5 @@
+work/
+.nextflow*
+results*/
+*_trace.txt
+broken_samples.txt
