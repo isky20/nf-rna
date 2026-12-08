@@ -7,7 +7,7 @@ workflow {
   if (params.sample_list) {
     sampleIds = file(params.sample_list)
                   .readLines()
-                  .drop(1)          // skip header "samplesid"
+                  .drop(1)          // skip header "samplesid" //test
                   *.trim()
                   .findAll { it }
   }
