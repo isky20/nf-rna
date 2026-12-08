@@ -6,7 +6,7 @@ process TRIM_ADAPTOR {
   tuple val(sample), path(r1), path(r2)
 
   output:
-  tuple val(sample), path("${sample}_R1.trim.fq.gz"), path("${sample}_R2.trim.fq.gz")
+  tuple val(sample), path("${sample}_R1.trim.fq.gz"), path("${sample}_R2.trim.fq.gz") //files
 
   script:
   """
