@@ -1,5 +1,40 @@
+# Nextflow work and results directories
 work/
-.nextflow*
+work_*/
 results*/
+results_batch*/
+
+# Nextflow runtime files
+.nextflow/
+.nextflow.log*
 *_trace.txt
-broken_samples.txt
+*_report.html
+*_timeline.html
+*_dag.*
+trace.txt
+report.html
+timeline.html
+
+# Temporary / broken-run markers
+broken_*.txt
+*.log
+*.tmp
+
+# Sequencing and alignment data (large, often private)
+*.fq.gz
+*.fastq.gz
+*.fq
+*.fastq
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf.gz
+*.sam
+
+# Python / editor
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.DS_Store
