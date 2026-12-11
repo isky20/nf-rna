@@ -6,13 +6,13 @@ process TRIM_ADAPTOR {
   tuple val(sample), path(r1), path(r2)
 
   output:
-  tuple val(sample), path("${sample}_R1.trim.fq.gz"), path("${sample}_R2.trim.fq.gz") //files
+  tuple val(sample), path("${sample}_R1.trim.fq.gz"), path("${sample}_R2.trim.fq.gz")
 
   script:
   """
   cutadapt \
-      -a CTGTCTCTTATACACATCT \
-      -A CTGTCTCTTATACACATCT  \
+      -a AAGTCGGAGGCCAAGCGGTCTTAGGAAGACAA \
+      -A AAGTCGGATCGTAGCCATGTCGTTCTGTGAGCCAAGGAGTTG  \
       --poly-a \
       -q 20 --trim-n \
       --nextseq-trim=20 \
