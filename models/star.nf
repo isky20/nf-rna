@@ -1,6 +1,5 @@
 process ALIGN_STAR {
     tag "$gid:$sample STAR"
-    //publishDir "${params.outdir}/bam", mode: 'copy', pattern: "*.bam"
 
     input:
     tuple val(gid), val(sample), path(read1), path(read2)
