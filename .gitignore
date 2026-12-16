@@ -3,3 +3,10 @@
 .out.txt
 .trace.txt
 .PHITECH_project
+.nextflow/
+.nextflow.log*
+.nf-test/
+.nf-test.log
+trace.txt
+work/
+results/

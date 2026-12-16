@@ -1,0 +1,33 @@
+nextflow_process {
+
+  name "Test ALIGN_STAR"
+  script "models/star.nf"
+  process "ALIGN_STAR"
+
+  test("stub run") {
+
+    options "-stub-run"
+
+    when {
+      process {
+        """
+        input[0] = tuple('batchA', 'S1',
+                         file("${projectDir}/test_data/S1_1.fq.gz"),
+                         file("${projectDir}/test_data/S1_2.fq.gz"))
+        input[1] = file("${projectDir}/test_data/fake_index")
+        input[2] = file("${projectDir}/test_data/fake.gtf")
+        """
+      }
+    }
+
+    then {
+      assert process.success
+      assert process.out.bam.size() == 1
+      assert process.out.bam[0][0] == 'batchA'
+      assert process.out.bam[0][1] == 'S1'
+      assert process.out.log.size() == 1
+      assert process.out.counts.size() == 1
+      assert process.out.sj.size() == 1
+    }
+  }
+}

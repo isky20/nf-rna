@@ -1,0 +1,51 @@
+nextflow_process {
+
+  name "Test TRIM"
+  script "models/trim.nf"
+  process "TRIM"
+
+  test("trims a small paired sample") {
+
+    when {
+      process {
+        """
+        input[0] = tuple(
+          'batchA', 'S1',
+          [ file("${projectDir}/test_data/S1_1.fq.gz"),
+            file("${projectDir}/test_data/S1_2.fq.gz") ]
+        )
+        """
+      }
+    }
+
+    then {
+      assert process.success
+      assert process.out.reads.size() == 1
+      assert process.out.reads[0][0] == 'batchA'
+      assert process.out.reads[0][1] == 'S1'
+      assert process.out.json.size() == 1
+    }
+  }
+
+  test("stub run") {
+
+    options "-stub-run"
+
+    when {
+      process {
+        """
+        input[0] = tuple(
+          'batchA', 'S1',
+          [ file("${projectDir}/test_data/S1_1.fq.gz"),
+            file("${projectDir}/test_data/S1_2.fq.gz") ]
+        )
+        """
+      }
+    }
+
+    then {
+      assert process.success
+      assert process.out.reads.size() == 1
+    }
+  }
+}
