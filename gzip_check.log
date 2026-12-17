@@ -1,0 +1,6 @@
+nohup: ignoring input
+
+gzip: V350151762_L02_92_2.fq.gz: invalid compressed data--crc error
+
+gzip: V350151762_L02_92_2.fq.gz: invalid compressed data--length error
+BROKEN V350151762_L02_92_2.fq.gz
